@@ -1,0 +1,160 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> EV Charging Priority Index | niels </title> <meta name="author" content="Niels van den Dool"> <meta name="description" content="Interactive neighborhood-level geospatial policy index for Rotterdam built with CBS open data, Python, GeoPandas, and Folium."> <meta name="keywords" content="academic-website, portfolio-website"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/gripfire-brands-solid.png?v=2a586f362bdf60ce70c7276b4165ac28"> <link rel="apple-touch-icon" href="/assets/img/gripfire-brands-solid.png?v=2a586f362bdf60ce70c7276b4165ac28"> <link rel="stylesheet" href="/assets/css/main.css?v=e272beb2a356f3d9abedbe97e457f5c2"> <link rel="canonical" href="https://nielsvandendool.github.io/projects/ev_priority_index/"> <script src="/assets/js/theme.js?v=7af685e2ba20b37fef545c97b8064050"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> niels </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/news/">news </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">EV Charging Priority Index</h1> <p class="post-description">Interactive neighborhood-level geospatial policy index for Rotterdam built with CBS open data, Python, GeoPandas, and Folium.</p> </header> <article> <p>An interactive neighborhood-level policy index identifying priority areas for public electric vehicle (EV) charging infrastructure in <strong>Rotterdam</strong>. Built using official open demographic and mobility data from <strong>Statistics Netherlands (CBS)</strong> and delivered as a lightweight, self-contained interactive web map.</p> <div style="margin: 1.5rem 0 0.75rem 0;"> <iframe src="/assets/html/ev_priority_map.html" title="EV Charging Priority Index — Rotterdam Interactive Map" width="100%" height="620" style="border: 1px solid var(--global-divider-color); border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); background-color: #f8f9fa;" loading="eager"></iframe> </div> <div class="caption" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; text-align: left;"> <span>Hover over any neighborhood to inspect its priority score, population density, and vehicle ownership. Zoom and pan to explore.</span> <a href="/assets/html/ev_priority_map.html" target="_blank" rel="noopener noreferrer"> <strong>Open full-screen map &amp;nearr;</strong> </a> </div> <hr> <h3 id="policy-context">Policy Context</h3> <p>Municipalities expanding public EV charging networks face a classic spatial allocation problem: limited grid capacity and street space require prioritizing neighborhoods where latent charging demand is highest. Static tables obscure spatial clustering across districts, whereas an interactive choropleth makes trade-offs immediately legible to planners, policymakers, and infrastructure operators.</p> <h3 id="methodology--data-pipeline">Methodology &amp; Data Pipeline</h3> <p>The index combines official neighborhood boundaries and socioeconomic indicators from the <strong>CBS Wijk- en Buurtkaart</strong> into a reproducible Python geospatial workflow:</p> <ol> <li> <strong>Spatial filtering:</strong> Isolated the municipality of Rotterdam (<code class="language-plaintext highlighter-rouge">91</code> land neighborhoods) and excluded water polygons so rivers, canals, and port basins do not distort visual interpretation.</li> <li> <strong>Data cleaning:</strong> Converted CBS suppressed/missing sentinel values (<code class="language-plaintext highlighter-rouge">-99997</code>) to explicit missing values, styled distinctly as <em>No data</em> (<code class="language-plaintext highlighter-rouge">14</code> industrial, port, and non-residential neighborhoods; <code class="language-plaintext highlighter-rouge">77</code> neighborhoods scored).</li> <li> <strong>Outlier-resistant normalization:</strong> Applied min–max normalization capped at the <strong>95th percentile</strong> to both indicators so extreme outliers do not compress the visual contrast across typical residential neighborhoods.</li> <li> <strong>Composite scoring &amp; cartography:</strong> Combined <strong>population density</strong> (residents per km²) and <strong>passenger cars per household</strong> with equal weights (50/50) on a <code class="language-plaintext highlighter-rouge">0–100</code> scale, classified into five quantiles (<code class="language-plaintext highlighter-rouge">YlOrRd</code>) on a CartoDB Positron basemap with hover highlights and interactive tooltips.</li> </ol> <h3 id="key-findings-rotterdam">Key Findings (Rotterdam)</h3> <p>Across the <code class="language-plaintext highlighter-rouge">77</code> scored neighborhoods, the composite index ranges from <strong>5.6</strong> (Nieuw Mathenesse) to <strong>68.9</strong> (Spangen).</p> <table> <thead> <tr> <th style="text-align: left">Neighborhood</th> <th style="text-align: right">EV Priority Index (0–100)</th> <th style="text-align: right">Pop. Density (/km²)</th> <th style="text-align: right">Cars per Household</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">Spangen</td> <td style="text-align: right">68.9</td> <td style="text-align: right">16,675</td> <td style="text-align: right">0.6</td> </tr> <tr> <td style="text-align: left">Witte Dorp</td> <td style="text-align: right">66.9</td> <td style="text-align: right">13,562</td> <td style="text-align: right">0.7</td> </tr> <tr> <td style="text-align: left">Bloemhof</td> <td style="text-align: right">63.9</td> <td style="text-align: right">17,930</td> <td style="text-align: right">0.5</td> </tr> <tr> <td style="text-align: left">Carnisse</td> <td style="text-align: right">63.9</td> <td style="text-align: right">19,844</td> <td style="text-align: right">0.5</td> </tr> <tr> <td style="text-align: left">Oude Noorden</td> <td style="text-align: right">63.5</td> <td style="text-align: right">17,205</td> <td style="text-align: right">0.5</td> </tr> <tr> <td style="text-align: left">Kop van Zuid - Entrepot</td> <td style="text-align: right">63.4</td> <td style="text-align: right">14,745</td> <td style="text-align: right">0.6</td> </tr> <tr> <td style="text-align: left">Nesselande</td> <td style="text-align: right">63.2</td> <td style="text-align: right">4,576</td> <td style="text-align: right">1.1</td> </tr> </tbody> </table> <p>The index highlights <strong>two distinct demand profiles</strong> that require different charging rollout strategies:</p> <ul> <li> <strong>High-density inner-city neighborhoods</strong> (such as <em>Spangen</em>, <em>Bloemhof</em>, <em>Carnisse</em>, and <em>Oude Noorden</em>), where moderate car ownership per household is multiplied by very high residential density and limited private off-street parking.</li> <li> <strong>Car-dependent outer neighborhoods</strong> (such as <em>Nesselande</em>, at <code class="language-plaintext highlighter-rouge">1.1</code> cars per household), where lower density is offset by high household vehicle ownership.</li> </ul> <h3 id="tools--deliverables">Tools &amp; Deliverables</h3> <ul> <li> <strong>Geospatial stack:</strong> Python, GeoPandas, NumPy, Folium / Leaflet, CBS Open Data (GeoPackage)</li> <li> <strong>Deliverable:</strong> Self-contained HTML web map requiring no backend server, ready for browser sharing, executive briefings, or embedding in client portals.</li> </ul> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Niels van den Dool. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-news",
+          title: "news",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/news/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "Selected geospatial analytics, policy analysis, and engineering projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "This is a description of the page. You can modify it in &#39;_pages/cv.md&#39;. You can also change or remove the top pdf download button.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "books-the-godfather",
+          title: 'The Godfather',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the_godfather/";
+            },},{id: "news-started-studying-bsc-computer-science-and-engineering-at-delft-university-of-technology",
+          title: 'Started studying BSc Computer Science and Engineering at Delft University of Technology.',
+          description: "",
+          section: "News",},{id: "news-started-studying-bsc-systems-engineering-policy-analysis-and-management-at-delft-university-of-technology",
+          title: 'Started studying BSc Systems Engineering, Policy Analysis and Management at Delft University of...',
+          description: "",
+          section: "News",},{id: "news-organised-a-24-hour-hackathon-well-known-in-delft-as-the-hackdelft",
+          title: 'Organised a 24-hour Hackathon well-known in Delft as the HackDelft',
+          description: "",
+          section: "News",},{id: "news-graduated-as-bsc-systems-engineering-policy-analysis-and-management-at-tu-delft",
+          title: 'Graduated as BSc Systems Engineering, Policy Analysis and Management at TU Delft.',
+          description: "",
+          section: "News",},{id: "news-organised-a-three-week-study-trip-to-japan-and-south-korea-for-30-top-students-in-computer-science-and-mathematics-at-w-i-s-v-christiaan-huygens",
+          title: 'Organised a three-week study trip to Japan and South Korea for 30 top...',
+          description: "",
+          section: "News",},{id: "news-started-as-secretary-of-the-studieverenigingenraad-the-umbrella-organisation-of-study-associations-of-delft-university-of-technology",
+          title: 'Started as Secretary of the StudieVerenigingenRaad, the umbrella organisation of study associations of...',
+          description: "",
+          section: "News",},{id: "news-started-studying-msc-engineering-and-policy-analysis-at-delft-university-of-technology",
+          title: 'Started studying MSc Engineering and Policy Analysis at Delft University of Technology.',
+          description: "",
+          section: "News",},{id: "news-participated-in-the-academy-2025-a-seminar-of-the-wosm-and-wagggs-hosted-in-the-greek-city-of-corinth",
+          title: 'Participated in The Academy 2025, a seminar of the WOSM and WAGGGS, hosted...',
+          description: "",
+          section: "News",},{id: "projects-ev-charging-priority-index",
+          title: 'EV Charging Priority Index',
+          description: "Interactive neighborhood-level geospatial policy index for Rotterdam built with CBS open data, Python, GeoPandas, and Folium.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ev_priority_index/";
+            },},{id: "teachings-data-science-fundamentals",
+          title: 'Data Science Fundamentals',
+          description: "This course covers the foundational aspects of data science, including data collection, cleaning, analysis, and visualization. Students will learn practical skills for working with real-world datasets.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/data-science-fundamentals/";
+            },},{id: "teachings-introduction-to-machine-learning",
+          title: 'Introduction to Machine Learning',
+          description: "This course provides an introduction to machine learning concepts, algorithms, and applications. Students will learn about supervised and unsupervised learning, model evaluation, and practical implementations.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/introduction-to-machine-learning/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/example_pdf.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6E%69%65%6C%73%76%64%64%34%32@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-instagram',
+        title: 'Instagram',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://instagram.com/nielsvdd42", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/nielsvandendool", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/nielsvdd", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
